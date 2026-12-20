@@ -3,6 +3,18 @@
 Certificates are issued with their fingerprint anchored on a blockchain, and
 copies are checked field by field so any edit is caught.
 
+**Phase-2 status: R1, R2, R3, R4, R5 and NFR complete.** Every requirement is
+mapped to its code, test, screenshot and video time in [EVIDENCE.md](EVIDENCE.md).
+Backend tests: 36 passed, 78% coverage (`.\test.ps1`). Measured accuracy:
+[docs/evidence/accuracy.md](docs/evidence/accuracy.md). Accessibility:
+[docs/evidence/r5-accessibility.md](docs/evidence/r5-accessibility.md).
+
+| Need | Command |
+|---|---|
+| Set up and start everything | `.\start.ps1` |
+| Run every test (unit + API + coverage, type check, E2E) | `.\test.ps1` |
+| Reproduce the accuracy numbers | `cd backend; ..\venv\Scripts\python.exe -m scripts.measure_accuracy` |
+
 **Issuing (R1).** An institution issues certificates one at a time or as a CSV
 batch (up to 200, one transaction). Each certificate gets an ID (`CG-XXXXXX`)
 and a SHA-256 fingerprint of its details, which is stored in the
@@ -85,6 +97,44 @@ Measured with `python -m scripts.measure_accuracy` (fictional data, see
   CertiGuard ID that was never issued was reported as unknown ID (1/1).
 - **Speed:** checks take about 1 s (max ~2.4 s); a real phone photo of a board
   memo takes about 1.5–3 s.
+
+## Architecture
+
+```
+            Institution            Student              Employer              Admin
+                 │                    │                     │                    │
+                 └──────────┬─────────┴──────────┬──────────┴─────────┬──────────┘
+                            ▼                    ▼                    ▼
+          ┌──────────────────────────────────────────────────────────────────────┐
+          │  React + Vite + Tailwind web app (frontend/)                         │
+          │  Verify · Issue · Employer bulk · My certificates · Audit log        │
+          │  i18n en/te/hi · sound + voice alerts · 360 px · 5-step tour         │
+          └───────────────────────────────┬──────────────────────────────────────┘
+                                          │ HTTPS/JSON, JWT bearer token
+          ┌───────────────────────────────▼──────────────────────────────────────┐
+          │  FastAPI (backend/app/main.py, portal.py)                            │
+          │  security.py: JWT, bcrypt, role checks (401/403), rate limits (429)  │
+          ├──────────────┬───────────────┬────────────────┬──────────────────────┤
+          │ issuance.py  │ verifier.py   │ bulk.py        │ audit.py             │
+          │ certificates │ ocr.py        │ CSV → PDF      │ memo_selfcheck.py    │
+          │ memos.py     │ (Tesseract,   │ report         │ fraud_model.py       │
+          │ SHA-256 + QR │  QR decode)   │                │ (advisory AI only)   │
+          └──────┬───────┴───────┬───────┴────────┬───────┴──────────┬───────────┘
+                 │ anchor/revoke │ read hash      │                  │
+          ┌──────▼───────────────▼──────┐   ┌─────▼──────────────────▼───────────┐
+          │ Ganache (local Ethereum)    │   │ SQLite via SQLModel                │
+          │ CertificateRegistry.sol     │   │ users, certificates, consents,     │
+          │ hash → issued / revoked     │   │ verifications, audit log           │
+          └─────────────────────────────┘   └────────────────────────────────────┘
+```
+
+**Issue:** institution submits one certificate or a CSV → canonical SHA-256 of
+the fields → anchored in `CertificateRegistry` (one transaction per batch) →
+PDF/PNG rendered with a QR code to `/verify/<CG-ID>`.
+**Verify:** upload or QR scan → OCR + QR decode → issued record looked up →
+hash checked on chain → every printed field compared → verdict (genuine,
+tampered with the field named, revoked, unknown ID, unreadable) → logged.
+The blockchain is never written to during a check.
 
 ## Project structure
 
