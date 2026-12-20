@@ -1,0 +1,99 @@
+{
+  "trained_at": "2026-12-18T12:34:19+00:00",
+  "scikit_learn": "1.10.0",
+  "dataset": {
+    "source": "synthetic (app/services/training_data.py)",
+    "seed": 42,
+    "samples": 2000,
+    "per_class": 1000,
+    "genuine_templates": 9,
+    "fake_templates": 8
+  },
+  "evaluation": {
+    "random_split_80_20": {
+      "accuracy": 1.0,
+      "fake": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "original": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "confusion_matrix [[fake->fake, fake->orig], [orig->fake, orig->orig]]": [
+        [
+          200,
+          0
+        ],
+        [
+          0,
+          200
+        ]
+      ]
+    },
+    "held_out_templates_4_fold": {
+      "accuracy": 0.757,
+      "fake": {
+        "precision": 0.827,
+        "recall": 0.65,
+        "f1": 0.7279
+      },
+      "original": {
+        "precision": 0.7117,
+        "recall": 0.864,
+        "f1": 0.7805
+      },
+      "confusion_matrix [[fake->fake, fake->orig], [orig->fake, orig->orig]]": [
+        [
+          650,
+          350
+        ],
+        [
+          136,
+          864
+        ]
+      ],
+      "folds": [
+        {
+          "held_out_templates": [
+            "f_photoshop",
+            "f_template",
+            "g_degree_formal",
+            "g_diploma_short",
+            "g_school_board"
+          ],
+          "accuracy": 0.8682
+        },
+        {
+          "held_out_templates": [
+            "f_misspelled",
+            "f_sample_watermark",
+            "g_degree_conferred",
+            "g_transcript"
+          ],
+          "accuracy": 0.5932
+        },
+        {
+          "held_out_templates": [
+            "f_diploma_mill",
+            "f_purchase",
+            "g_course_completion",
+            "g_provisional"
+          ],
+          "accuracy": 0.7309
+        },
+        {
+          "held_out_templates": [
+            "f_generic_unverifiable",
+            "f_placeholder",
+            "g_marksheet",
+            "g_migration"
+          ],
+          "accuracy": 0.8093
+        }
+      ]
+    }
+  }
+}

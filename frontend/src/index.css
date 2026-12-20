@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Forensic light-table palette: a cool examination bench, UV-violet for
+   "being examined", stamp ink for verdicts. */
+@theme {
+  --color-bench: #e3e6eb;
+  --color-panel: #f7f8fa;
+  --color-sheet: #ffffff;
+  --color-ink: #14213d;
+  --color-ink-soft: #4b5672;
+  --color-ink-faint: #5f6880;  /* darkened to pass 4.5:1 contrast on the panel */
+  --color-line: #ccd1da;
+  --color-uv: #5b3fd9;
+  --color-uv-soft: #ebe6ff;
+  --color-ok: #1d7a4b;
+  --color-ok-soft: #e1f2e8;
+  --color-bad: #b8322a;
+  --color-bad-soft: #fbe6e3;
+  --color-warn: #9a6210;
+  --color-warn-soft: #fbf0dc;
+
+  /* Archivo has no Telugu or Devanagari letters; those fall through to the
+     system's Indic fonts (Nirmala UI on Windows, Noto on Android). */
+  --font-sans: "Archivo Variable", "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-bench);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headlines use the wide end of Archivo's width axis. */
+.type-display {
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-uv);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- The light table ----------------------------------------------------- */
+.light-table {
+  background:
+    radial-gradient(120% 90% at 50% 40%, #fdfdfe 0%, #eef0f4 60%, #e1e4ea 100%);
+  box-shadow: inset 0 0 0 1px var(--color-line), inset 0 -40px 80px -60px rgba(20, 33, 61, 0.25);
+}
+
+/* UV sweep while a document is being examined */
+.uv-wash {
+  background: rgba(91, 63, 217, 0.08);
+  mix-blend-mode: multiply;
+}
+.uv-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, rgba(91, 63, 217, 0.28) 70%, rgba(139, 116, 255, 0.9) 98%, transparent);
+  animation: uv-sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes uv-sweep {
+  from { top: -28%; }
+  to { top: 100%; }
+}
+
+/* ---- The verdict stamp ----------------------------------------------------- */
+.stamp {
+  --stamp: var(--color-ok);
+  color: var(--stamp);
+  border: 5px double var(--stamp);
+  border-radius: 10px;
+  padding: 0.35em 0.8em 0.3em;
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-11deg);
+  mix-blend-mode: multiply;
+  /* worn rubber-stamp texture */
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: stamp-down 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.stamp[data-verdict="tampered"],
+.stamp[data-verdict="revoked"],
+.stamp[data-verdict="inconsistent"],
+.stamp[data-verdict="not_found"] { --stamp: var(--color-bad); }
+.stamp[data-verdict="consistent"] { --stamp: var(--color-uv); }
+.stamp[data-verdict="unreadable"],
+.stamp[data-verdict="error"] { --stamp: var(--color-warn); }
+
+@keyframes stamp-down {
+  0% { opacity: 0; transform: rotate(-11deg) scale(1.9); }
+  60% { opacity: 1; }
+  100% { opacity: 0.92; transform: rotate(-11deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-scan { animation: none; top: 36%; }
+  .stamp { animation: none; opacity: 0.92; }
+}
+
+/* Telugu and Hindi letters need more line height than Latin, and no forced caps. */
+html:lang(te-IN) body, html:lang(hi-IN) body { line-height: 1.65; }
+html:lang(te-IN) .type-display, html:lang(hi-IN) .type-display { line-height: 1.3; letter-spacing: 0; font-stretch: 100%; }
+html:lang(te-IN) .stamp, html:lang(hi-IN) .stamp { letter-spacing: 0; font-stretch: 100%; }
+
+/* The stamp's icon takes the stamp's ink. */
+.stamp .stamp-icon { color: var(--stamp); }
+
+/* Phones: tables become one card per row, each cell labelled, so nothing scrolls sideways. */
+@media (max-width: 639px) {
+  .stack-sm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack-sm, .stack-sm tbody, .stack-sm tr, .stack-sm td { display: block; width: 100%; }
+  .stack-sm tr { padding: 0.75rem 0; }
+  .stack-sm td { padding: 0.2rem 0 !important; max-width: none !important; white-space: normal !important; }
+  .stack-sm td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+  }
+}
+
+/* Phones: the field table puts each field's name on its own line, value and result beneath. */
+@media (max-width: 639px) {
+  .ft-stack tbody { display: block; }
+  .ft-stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 0.5rem; }
+  .ft-stack th { grid-column: 1 / -1; width: auto !important; padding-bottom: 0 !important; }
+  .ft-stack td { padding-top: 0.2rem !important; padding-left: 1rem !important; }
+}

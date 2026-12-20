@@ -1,0 +1,38 @@
+# Pinned to the versions tested on Python 3.14.
+# Install from the project root:  pip install -r backend/requirements.txt
+
+# OCR
+opencv-python==5.1.0.95
+pillow==13.0.0
+pytesseract==0.3.13
+numpy==2.5.5
+pypdfium2==5.15.2        # PDF certificates
+
+# ML
+scikit-learn==1.10.0
+joblib==1.6.0
+
+# Blockchain
+web3==8.0.0
+py-solc-x==2.1.0         # only needed to (re)compile the contract
+
+# Database
+sqlmodel==0.0.50
+SQLAlchemy==2.1.10
+
+# Desktop UI (temporary, until the React frontend replaces it)
+PyQt6==6.12.1
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.36
+httpx==0.29.0
+qrcode[pil]==8.3.1
+
+# Accounts and security (R4), employer PDF reports (R3)
+bcrypt==5.1.0
+PyJWT==2.15.1
+fpdf2==2.9.0
+
+# Tests:  python -m pytest   (from the backend folder)
+pytest==9.2.0
+pytest-cov==7.1.0

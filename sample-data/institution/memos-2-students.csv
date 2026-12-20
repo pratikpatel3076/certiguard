@@ -1,0 +1,13 @@
+student_name,reg_no,course,semester,issue_date,subject_code,subject_name,credits,marks,grade
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,CS301,Operating Systems,4,84,A+
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,CS302,Database Systems,4,68,B+
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,CS303,Computer Networks,3,84,A+
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,CS304,Software Engineering,3,84,A+
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,HS301,Professional Ethics,2,84,A+
+Ananya Raghavan,22A91A0512,B.Tech Computer Science and Engineering,V,2026-11-30,CS305,Networks Lab,2,61,B
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,CS301,Operating Systems,4,92,O
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,CS302,Database Systems,4,61,B
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,CS303,Computer Networks,3,61,B
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,CS304,Software Engineering,3,68,B+
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,HS301,Professional Ethics,2,76,A
+Uday Joshi,24A91A7179,B.Tech Computer Science and Engineering,V,2026-11-30,CS305,Networks Lab,2,84,A+

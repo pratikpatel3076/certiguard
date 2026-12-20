@@ -1,0 +1,228 @@
+{
+  "contractName": "CertificateRegistry",
+  "solcVersion": "0.8.24",
+  "evmVersion": "paris",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "by",
+          "type": "address"
+        }
+      ],
+      "name": "CertificateRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "issuedAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "CertificateStored",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerRemoved",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        }
+      ],
+      "name": "addIssuer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getCertificate",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "issuedAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "revoked",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "issuers",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuer",
+          "type": "address"
+        }
+      ],
+      "name": "removeIssuer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "revokeCertificate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "storeCertificateHash",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32[]",
+          "name": "certHashes",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "storeCertificateHashes",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "certHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "verifyCertificateHash",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561001057600080fd5b50600080546001600160a01b031916339081178255808252600160208190526040808420805460ff19169092179091555190917f05e7c881d716bee8cb7ed92293133ba156704252439e5c502c277448f04e20c291a2610787806100756000396000f3fe608060405234801561001057600080fd5b50600436106100935760003560e01c80636747924b116100665780636747924b1461010b5780638da5cb5b1461011e5780639744250e14610149578063c6cbc52a1461015c578063f333fe081461016f57600080fd5b806320694db01461009857806338a7543e146100ad57806347bc7093146100e557806356d2f3c4146100f8575b600080fd5b6100ab6100a6366004610684565b6101e6565b005b6100d06100bb366004610684565b60016020526000908152604090205460ff1681565b60405190151581526020015b60405180910390f35b6100ab6100f3366004610684565b610284565b6100ab6101063660046106ad565b610317565b6100ab6101193660046106c6565b61037b565b600054610131906001600160a01b031681565b6040516001600160a01b0390911681526020016100dc565b6100d06101573660046106ad565b61040c565b6100ab61016a3660046106ad565b61044b565b6101b661017d3660046106ad565b6000908152600260205260409020546001600160a01b03811691600160a01b820467ffffffffffffffff1691600160e01b900460ff1690565b604080516001600160a01b03909416845267ffffffffffffffff90921660208401521515908201526060016100dc565b6000546001600160a01b031633146102355760405162461bcd60e51b815260206004820152600d60248201526c2737ba103a34329037bbb732b960991b60448201526064015b60405180910390fd5b6001600160a01b0381166000818152600160208190526040808320805460ff1916909217909155517f05e7c881d716bee8cb7ed92293133ba156704252439e5c502c277448f04e20c29190a250565b6000546001600160a01b031633146102ce5760405162461bcd60e51b815260206004820152600d60248201526c2737ba103a34329037bbb732b960991b604482015260640161022c565b6001600160a01b038116600081815260016020526040808220805460ff19169055517faf66545c919a3be306ee446d8f42a9558b5b022620df880517bc9593ec0f2d529190a250565b3360009081526001602052604090205460ff1661036f5760405162461bcd60e51b81526020600482015260166024820152752737ba1030b71030b8383937bb32b21034b9b9bab2b960511b604482015260640161022c565b61037881610565565b50565b3360009081526001602052604090205460ff166103d35760405162461bcd60e51b81526020600482015260166024820152752737ba1030b71030b8383937bb32b21034b9b9bab2b960511b604482015260640161022c565b60005b81811015610407576103ff8383838181106103f3576103f361073b565b90506020020135610565565b6001016103d6565b505050565b60008181526002602052604081208054600160a01b900467ffffffffffffffff161580159061044457508054600160e01b900460ff16155b9392505050565b600081815260026020526040812080549091600160a01b90910467ffffffffffffffff1690036104bd5760405162461bcd60e51b815260206004820152601a60248201527f4365727469666963617465206e6f742072656769737465726564000000000000604482015260640161022c565b80546001600160a01b03163314806104df57506000546001600160a01b031633145b6105235760405162461bcd60e51b81526020600482015260156024820152744e6f7420616c6c6f77656420746f207265766f6b6560581b604482015260640161022c565b805460ff60e01b1916600160e01b178155604051339083907f1dbd7f0554a6447214abb6405781d5ee119037a7024fcb7fffd542c3c12cd77690600090a35050565b600081815260026020526040902054600160a01b900467ffffffffffffffff16156105d25760405162461bcd60e51b815260206004820152601e60248201527f436572746966696361746520616c726561647920726567697374657265640000604482015260640161022c565b604080516060810182523380825267ffffffffffffffff42818116602080860182815260008789018181528a8252600284529089902097518854925191511515600160e01b0260ff60e01b1992909716600160a01b026001600160e01b03199093166001600160a01b03909116179190911716939093179094559351928352909184917fef584434a00c08529f04d640e528b511ac2d5ca1280e74f8d9001b2b8bc347e3910160405180910390a35050565b60006020828403121561069657600080fd5b81356001600160a01b038116811461044457600080fd5b6000602082840312156106bf57600080fd5b5035919050565b600080602083850312156106d957600080fd5b823567ffffffffffffffff808211156106f157600080fd5b818501915085601f83011261070557600080fd5b81358181111561071457600080fd5b8660208260051b850101111561072957600080fd5b60209290920196919550909350505050565b634e487b7160e01b600052603260045260246000fdfea26469706673582212200f46e42c0acb880f447b4ad0f475d88cee8eb1f6a1c33a92d45d1ce6ecb34ce064736f6c63430008180033"
+}

@@ -1,0 +1,71 @@
+student_name,reg_no,course,semester,issue_date,subject_code,subject_name,credits,marks,grade
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,69,B+
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,72,A
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,78,A
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,42,P
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,55,B
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,71,A
+Aarav Chowdary,23A91A1533,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,94,O
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,83,A+
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,93,O
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,52,B
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,44,P
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,75,A
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,73,A
+Diya Patnaik,23A91A5546,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,62,B+
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,89,A+
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,65,B+
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,44,P
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,68,B+
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,97,O
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,50,B
+Kiran Sharma,23A91A5095,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,80,A+
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,68,B+
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,60,B+
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,94,O
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,85,A+
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,58,B
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,71,A
+Meera Rao,23A91A7252,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,53,B
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,50,B
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,71,A
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,91,O
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,97,O
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,57,B
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,70,A
+Rohan Iyer,23A91A6940,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,81,A+
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,79,A
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,42,P
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,57,B
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,50,B
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,54,B
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,61,B+
+Sneha Kumar,23A91A1725,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,76,A
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,62,B+
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,84,A+
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,77,A
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,70,A
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,69,B+
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,72,A
+Vikram Rao,23A91A4935,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,46,C
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,96,O
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,74,A
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,52,B
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,95,O
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,56,B
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,68,B+
+Lakshmi Chowdary,23A91A6319,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,57,B
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,73,A
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,61,B+
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,94,O
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,80,A+
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,84,A+
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,46,C
+Arjun Reddy,23A91A1520,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,76,A
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,CS201,Data Structures,4,66,B+
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,CS202,Digital Logic Design,3,78,A
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,MA201,Probability and Statistics,4,65,B+
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,CS203,Object Oriented Programming,3,80,A+
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,CS204,Database Management Systems,3,51,B
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,HS201,Professional Communication,2,49,C
+Pooja Sharma,23A91A3452,B.Tech Computer Science and Engineering,III,2026-06-20,CS205,Data Structures Lab,1.5,91,O
